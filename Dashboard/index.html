@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Dashboard</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Student Performance Dashboard</h1>
+      <div class="status" id="status">Loading data...</div>
+    </header>
+
+    <!-- Overview Cards -->
+    <section class="overview">
+      <div class="card">
+        <h3>Total Students</h3>
+        <div class="value" id="totalStudents">0</div>
+      </div>
+      <div class="card">
+        <h3>Average Score</h3>
+        <div class="value" id="avgScore">0</div>
+      </div>
+      <div class="card">
+        <h3>Highest Score</h3>
+        <div class="value" id="highestScore">0</div>
+      </div>
+      <div class="card">
+        <h3>Lowest Score</h3>
+        <div class="value" id="lowestScore">0</div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+      <select id="filterCity">
+        <option value="">All Cities</option>
+      </select>
+      <select id="filterStandard">
+        <option value="">All Standards</option>
+      </select>
+      <select id="filterGroup">
+        <option value="">All Groups</option>
+      </select>
+      <select id="filterYear">
+        <option value="">All Years</option>
+      </select>
+      <button onclick="applyFilters()">Apply Filters</button>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts">
+      <div class="chart-container">
+        <h3>Group-wise Average Score</h3>
+        <canvas id="groupChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <h3>School-wise Average Score</h3>
+        <canvas id="schoolChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <h3>Year-wise Average Score Trend</h3>
+        <canvas id="yearChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="table-section">
+      <h3>Student Records</h3>
+      <div class="table-container">
+        <table id="studentTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>City</th>
+              <th>School</th>
+              <th>Standard</th>
+              <th>Group</th>
+              <th>Year</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div id="noData" style="display:none; text-align:center; padding:20px;">No data available</div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
